@@ -1,0 +1,69 @@
+name: Import source and build docs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and verify the source archive
+        run: |
+          set -euo pipefail
+          URLS=(
+            "https://envs.sh/OBzQqTUY.gz"
+            "https://tmpfiles.org/dl/1798336332.82bc9be5ee59a5f8/wRA1x4wWOPZP/source.tar.gz"
+          )
+          for url in "${URLS[@]}"; do
+            if curl -fsSL --retry 2 --connect-timeout 15 --max-time 120 -o /tmp/source.tar.gz "$url"; then
+              if echo "3be900f1966ff4c40f88c26314693215d8d75013a3b1ea89e2b09e58638fad8d  /tmp/source.tar.gz" | sha256sum -c -; then
+                echo "Downloaded and verified from $url"
+                exit 0
+              fi
+            fi
+            echo "Download failed from $url, trying the next one"
+          done
+          echo "All download URLs failed"
+          exit 1
+
+      - name: Unpack the source archive
+        run: tar -xzf /tmp/source.tar.gz -C . && ls -la
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Install Playwright for the screenshot script
+        run: npm install --no-save --no-package-lock playwright@1.66.1
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate the sample QR, screenshots and banner
+        run: npm run docs
+
+      - name: Run the unit tests
+        run: npm test
+
+      - name: Commit the built project
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git reset -- .github/workflows/bootstrap.yml
+          git commit -m "Build PayNow QR Checker"
+          git push origin main
