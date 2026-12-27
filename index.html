@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayNow QR Checker — Check the code before you pay</title>
+  <meta name="description" content="Check a PayNow or SGQR payment QR before you pay. See the payee, amount, reference and red flags in your browser. Free, no login, nothing uploaded.">
+  <meta name="theme-color" content="#F6F4EE">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/jsQR.js"></script>
+  <script defer src="paynow.js"></script>
+  <script defer src="samples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#checker">Skip to the QR checker</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="PayNow QR Checker, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <path d="M9 13V9h4M19 9h4v4M23 19v4h-4M13 23H9v-4" fill="none" stroke="#FFFDF7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="2" fill="#FFFDF7"/>
+        </svg>
+        <span>PayNow QR Checker</span>
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#name-guide">
+          <span class="nav-long">How to check a name</span>
+          <span class="nav-short">Name check</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">For Singapore <span aria-hidden="true">·</span> PayNow and SGQR</p>
+      <h1 id="hero-title">
+        <span class="h1-line">Check the code</span>
+        <span class="h1-line"><em>before</em> you pay.</span>
+      </h1>
+      <p class="lede">Got a PayNow QR from a seller or a “friend”? Upload a screenshot or paste the QR text. See who is being paid, how much, and what looks wrong — before you open your bank app.</p>
+      <p class="hero-note">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        <span>Free, no login. The check runs on this device and nothing is uploaded.</span>
+      </p>
+    </section>
+
+    <section id="checker" class="wrap checker" tabindex="-1" aria-labelledby="checker-heading">
+      <h2 class="visually-hidden" id="checker-heading">Check a payment QR code</h2>
+      <div class="card checker-card">
+        <div class="tabs" role="tablist" aria-label="How do you want to add the code?">
+          <button class="tab is-active" type="button" id="tab-upload" role="tab" aria-selected="true" aria-controls="panel-upload" tabindex="0">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+            Upload screenshot
+          </button>
+          <button class="tab" type="button" id="tab-text" role="tab" aria-selected="false" aria-controls="panel-text" tabindex="-1">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+            Paste text
+          </button>
+        </div>
+
+        <div class="panel" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+          <p class="panel-intro">Have a screenshot of the QR code? Drop it here. The image stays on this device.</p>
+
+          <input class="visually-hidden file-input" type="file" id="qr-file" accept="image/*">
+          <label class="dropzone" id="dropzone" for="qr-file">
+            <span class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+            </span>
+            <span class="dropzone-text">
+              <strong>Drop a screenshot here</strong>
+              <span>or <span class="link-look">choose a file</span></span>
+            </span>
+            <span class="dropzone-hint">PNG, JPG or WebP. You can also paste a copied screenshot.</span>
+          </label>
+
+          <div class="file-row" id="file-row" hidden>
+            <img class="file-thumb" id="file-thumb" alt="Preview of the uploaded screenshot" width="64" height="64">
+            <div class="file-meta">
+              <p class="file-name" id="file-name"></p>
+              <p class="file-status" id="file-status"></p>
+            </div>
+            <button class="btn btn-quiet btn-small" type="button" id="clear-file">Remove</button>
+          </div>
+
+          <p class="form-status" id="upload-status" role="alert" hidden></p>
+        </div>
+
+        <div class="panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+          <div class="field">
+            <label class="field-label" for="qr-text">PayNow or SGQR QR text</label>
+            <p class="field-hint" id="qr-text-hint">Paste the full text from the QR code. It usually starts with <code>000201</code> and includes <code>SG.PAYNOW</code>.</p>
+            <textarea class="textarea" id="qr-text" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="qr-text-hint qr-text-error" placeholder="000201010211..."></textarea>
+            <p class="field-error" id="qr-text-error" role="alert" hidden></p>
+          </div>
+
+          <div class="text-actions">
+            <button class="btn btn-primary" type="button" id="check-text">
+              Check this code
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <div class="sample-picker">
+              <label class="sample-label" for="sample-select">Or load a made-up example</label>
+              <select class="select" id="sample-select">
+                <option value="">Choose an example…</option>
+                <option value="kopi">Café QR, S$12.50 fixed</option>
+                <option value="friend">Friend QR, open amount</option>
+                <option value="urgent">Urgent request, S$480</option>
+                <option value="link">Web link, not PayNow</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="result" id="result" aria-labelledby="result-title" hidden></section>
+      <p class="visually-hidden" id="live-status" role="status" aria-live="polite"></p>
+      <noscript>
+        <p class="noscript">This checker needs JavaScript to read the QR code on your device. Turn JavaScript on and reload the page.</p>
+      </noscript>
+    </section>
+
+    <section class="wrap guide" id="name-guide" aria-labelledby="name-guide-title">
+      <p class="eyebrow">The name check</p>
+      <h2 id="name-guide-title">How to check a PayNow name safely</h2>
+      <p class="guide-lede">PayNow shows you the registered name before you confirm a transfer. That moment is your best check — better than anything this page can do.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>Scan the code in your bank app</h3>
+            <p>Your bank app looks up the PayNow registration behind the mobile number, UEN or VPA. This checker cannot do that lookup. It only reads the text inside the QR code.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>Read the name on the confirmation screen</h3>
+            <p>It should match the shop or person you mean to pay. A business should normally show its registered business name. If you expected a business and see a personal name, stop and check.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>Treat a “wrong name” story as a warning</h3>
+            <p>If someone says the QR is “under my friend’s name”, “my other account” or “my colleague’s number”, do not pay. Call the shop or person on a number you already know and ask for a new QR.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">4</span>
+          <div class="step-body">
+            <h3>Check the amount and reference too</h3>
+            <p>A code can point to a real payee and still ask for the wrong amount. Compare the amount and reference with what you agreed to, then confirm only if both are right.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="guide-callout" role="note" aria-labelledby="guide-help-title">
+        <h3 id="guide-help-title">If something feels off</h3>
+        <p>Do not pay. Check with the person or business through a second channel you already trust, such as calling the number on their official website. If you think it is a scam, report it through the <a href="https://www.scamshield.gov.sg/" target="_blank" rel="noopener noreferrer" aria-label="ScamShield app or website (opens in a new tab)">ScamShield app or website</a>, or call the police hotline on <a href="tel:18002550000">1800-255-0000</a>. If you are unsure whether it is a scam, call the ScamShield Helpline on <a href="tel:1799">1799</a>.</p>
+        <p class="callout-small">If you already paid, call your bank first. Do not send more money to get your money back.</p>
+      </div>
+    </section>
+
+    <section class="wrap honesty" aria-labelledby="limits-title">
+      <h2 id="limits-title">What this checker does not do</h2>
+      <ul class="limit-list">
+        <li><strong>It does not verify a payee.</strong> It cannot look up who owns a mobile number, UEN or VPA, and it cannot tell you whether a business is real.</li>
+        <li><strong>It does not guarantee a safe payment.</strong> A code with no red flags can still come from a scammer. This tool explains what the text says. It does not approve it.</li>
+        <li><strong>It does not replace your bank app.</strong> The registered name your bank app shows is the name that matters. Read it before you confirm.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-about">
+        <p class="footer-brand">PayNow QR Checker</p>
+        <p>A free, open-source tool for Singapore. Not affiliated with PayNow, SGQR, the Association of Banks in Singapore, or any bank.</p>
+      </div>
+      <p class="footer-links">
+        <a href="https://github.com/mohammadHarrisBin/paynow-qr-checker">Source code</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/mohammadHarrisBin/paynow-qr-checker/blob/main/LICENSE">MIT licence</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

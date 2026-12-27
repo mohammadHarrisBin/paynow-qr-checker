@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PayNow QR Checker banner</title>
+<style>
+  @font-face {
+    font-family: "Public Sans";
+    font-style: normal;
+    font-weight: 100 900;
+    src: url("../assets/fonts/public-sans-latin-wght.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 200 800;
+    src: url("../assets/fonts/newsreader-latin-wght.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Newsreader";
+    font-style: italic;
+    font-weight: 200 800;
+    src: url("../assets/fonts/newsreader-latin-wght-italic.woff2") format("woff2");
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #F6F4EE; }
+  body {
+    font-family: "Public Sans", system-ui, sans-serif;
+    color: #1A2822;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .banner {
+    display: flex;
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+    background: #F6F4EE;
+  }
+
+  .left {
+    display: flex;
+    flex: 0 0 820px;
+    flex-direction: column;
+    padding: 50px 54px 44px 64px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1A2822;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .brand svg { display: block; }
+
+  .copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 4px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 18px;
+    color: #0F5B47;
+    font-size: 12.5px;
+    font-weight: 750;
+    letter-spacing: 0.125em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  h1 {
+    margin: 0 0 20px;
+    color: #1A2822;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 76px;
+    font-weight: 500;
+    letter-spacing: -0.028em;
+    line-height: 1.0;
+  }
+
+  h1 span { display: block; }
+  h1 em { color: #0F5B47; font-style: italic; font-weight: 500; }
+
+  .sub {
+    max-width: 540px;
+    margin: 0;
+    color: #3D4A43;
+    font-size: 20px;
+    line-height: 1.56;
+    letter-spacing: -0.004em;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #DDD7C9;
+  }
+
+  .url {
+    color: #1A2822;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+  }
+
+  .facts {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #5C685F;
+    font-size: 13.5px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .facts svg { flex: none; color: #0F5B47; }
+
+  .right {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 38px 38px 32px;
+    background: #0E5442;
+  }
+
+  .result-card {
+    width: 382px;
+    padding: 24px 24px 22px;
+    border-radius: 18px;
+    background: #FFFEFB;
+    box-shadow: 0 22px 46px -20px rgba(4, 26, 20, 0.55);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .qr {
+    display: block;
+    flex: none;
+    width: 92px;
+    height: 92px;
+    padding: 5px;
+    border: 1px solid #E6E1D5;
+    border-radius: 10px;
+    background: #FFFFFF;
+    object-fit: contain;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 8px;
+    border-radius: 999px;
+    background: #A6620D;
+    color: #FFFCF8;
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: 0.085em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .card-top h2 {
+    margin: 9px 0 0;
+    color: #1A2822;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    line-height: 1.12;
+  }
+
+  dl {
+    margin: 15px 0 0;
+    border-top: 1px solid #E6E1D5;
+  }
+
+  dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid #E6E1D5;
+  }
+
+  dt {
+    flex: none;
+    color: #5C685F;
+    font-size: 12.5px;
+    font-weight: 550;
+  }
+
+  dd {
+    margin: 0;
+    color: #1A2822;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    text-align: right;
+  }
+
+  .next {
+    margin-top: 15px;
+    padding: 11px 13px 12px;
+    border-left: 3px solid #A6620D;
+    border-radius: 3px 10px 10px 3px;
+    background: #FBF2E1;
+  }
+
+  .next span {
+    display: block;
+    margin-bottom: 2px;
+    color: #7A4707;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .next p {
+    margin: 0;
+    color: #1A2822;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .caption {
+    margin: 0;
+    color: #CFE1D6;
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <section class="left">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0F5B47"/>
+          <path d="M9 13V9h4M19 9h4v4M23 19v4h-4M13 23H9v-4" fill="none" stroke="#FFFDF7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="2" fill="#FFFDF7"/>
+        </svg>
+        <span>PayNow QR Checker</span>
+      </div>
+
+      <div class="copy">
+        <p class="eyebrow">For Singapore · PayNow and SGQR</p>
+        <h1><span>Check the code</span><span><em>before</em> you pay.</span></h1>
+        <p class="sub">See who is being paid, how much, and what looks wrong — before you open your bank app.</p>
+      </div>
+
+      <div class="foot">
+        <span class="url">mohammadharrisbin.github.io/paynow-qr-checker</span>
+        <span class="facts">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          Free · No login · Runs in your browser
+        </span>
+      </div>
+    </section>
+
+    <section class="right">
+      <article class="result-card">
+        <div class="card-top">
+          <img class="qr" src="../docs/sample-kopi-qr.png" alt="">
+          <div>
+            <span class="chip">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8 21.2 19.5H2.8L12 3.8Z"/><path d="M12 9.5v4.6"/></svg>
+              Check first
+            </span>
+            <h2>This code fixes the amount at S$12.50</h2>
+          </div>
+        </div>
+
+        <dl>
+          <div><dt>Proxy type</dt><dd>UEN</dd></div>
+          <div><dt>Name in code</dt><dd>KOPI CORNER PTE LTD</dd></div>
+          <div><dt>Reference</dt><dd>INV-1042</dd></div>
+        </dl>
+
+        <div class="next">
+          <span>What to do next</span>
+          <p>Compare this with what you agreed to pay. If it is different, do not pay.</p>
+        </div>
+      </article>
+      <p class="caption">Reads the code on your device. Nothing is uploaded.</p>
+    </section>
+  </div>
+</body>
+</html>

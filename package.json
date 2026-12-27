@@ -1,0 +1,21 @@
+{
+  "name": "paynow-qr-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check a PayNow or SGQR payment QR before you pay. See the payee, amount, reference and red flags in your browser. Nothing is sent anywhere.",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test",
+    "sample": "node scripts/generate-sample-qr.mjs",
+    "docs": "node scripts/generate-docs.mjs"
+  },
+  "dependencies": {
+    "jsqr": "1.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/newsreader": "6.0.0",
+    "@fontsource-variable/public-sans": "6.0.0",
+    "qrcode": "1.5.4"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules/
+.local/
+docs/_*
+.DS_Store
