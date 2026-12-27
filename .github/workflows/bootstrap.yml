@@ -64,6 +64,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git reset -- .github/workflows/bootstrap.yml
+          git reset -- .github/workflows/bootstrap.yml .github/workflows/docs.yml
           git commit -m "Build PayNow QR Checker"
           git push origin main
